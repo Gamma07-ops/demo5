@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example Plumbing Co. | Dacula, GA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --red: #c8102e;
+            --blue: #002868;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: var(--blue);
+            font-size: 2.5rem;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            color: var(--blue);
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+        
+        .logo p {
+            color: var(--red);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--red);
+            border-bottom: 3px solid var(--red);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--blue);
+            cursor: pointer;
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 40, 104, 0.8), rgba(200, 16, 46, 0.8)), url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 60px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--red);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--red);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            color: var(--blue);
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--red);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            background-color: var(--blue);
+            color: var(--white);
+            font-size: 2.5rem;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            color: var(--blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+        
+        /* Online Booking */
+        .booking-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--blue);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--blue);
+            outline: none;
+        }
+        
+        .submit-btn {
+            background-color: var(--red);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 200px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: linear-gradient(rgba(0, 40, 104, 0.7), rgba(200, 16, 46, 0.7)), url('https://images.unsplash.com/photo-1621967299229-c6e7085a7b8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--red);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--red);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Demo Banner */
+        .demo-banner {
+            background-color: var(--red);
+            color: var(--white);
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1001;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: var(--white);
+                padding: 20px;
+                margin-top: 15px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 40px;
+                right: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .booking-container {
+                padding: 25px;
+            }
+            
+            .service-card {
+                animation: none;
+            }
+            
+            .mobile-menu-btn {
+                top: 55px;
+            }
+        }
+        
+        /* Page-specific adjustments */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .team-member {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-member h3 {
+            color: var(--blue);
+            margin: 20px 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .testimonial {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--red);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--blue);
+        }
+        
+        /* Placeholder styling */
+        .placeholder-note {
+            background-color: rgba(200, 16, 46, 0.1);
+            border-left: 4px solid var(--red);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+        }
+        
+        .placeholder-text {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        ⓘ EXAMPLE WEBSITE - This is a dummy plumbing company website for demonstration purposes only
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-faucet logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Example Plumbing Co.</h1>
+                    <p>Professional Plumbing Services in Dacula, GA</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="booking">Book Online</a></li>
+                    <li><a href="#" class="nav-link" data-page="team">Our Team</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h2>Reliable Plumbing Solutions</h2>
+                <p>Example Plumbing Co. provides top-quality plumbing services for residential and commercial properties in Dacula, GA and surrounding areas. Emergency services available 24/7.</p>
+                <a href="#" class="cta-button nav-link" data-page="booking">Book Service Now</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-toilet"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Emergency Repairs</h3>
+                        <p>24/7 emergency plumbing services for leaks, burst pipes, clogged drains, and other urgent issues.</p>
+                        <div class="placeholder-note">
+                            Example service description - replace with actual services
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 1s;">
+                    <div class="service-icon">
+                        <i class="fas fa-shower"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Bathroom Plumbing</h3>
+                        <p>Installation and repair of toilets, showers, bathtubs, sinks, and all bathroom plumbing fixtures.</p>
+                        <div class="placeholder-note">
+                            Example service description - replace with actual services
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 2s;">
+                    <div class="service-icon">
+                        <i class="fas fa-kitchen-set"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Kitchen Plumbing</h3>
+                        <p>Expert installation and repair of kitchen sinks, garbage disposals, dishwashers, and faucets.</p>
+                        <div class="placeholder-note">
+                            Example service description - replace with actual services
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Our Location</h3>
+                    <p><strong>249 Example Street</strong><br>Dacula, GA 30019</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example address - replace with actual business address
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Call Us Anytime</h3>
+                    <p><strong>(555) 123-4567</strong><br>24/7 Emergency Service</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example phone number - replace with actual business phone
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Working Hours</h3>
+                    <p>Monday - Friday: 7am - 7pm<br>Saturday - Sunday: 8am - 5pm<br>Emergency: 24/7</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example hours - update with actual business hours
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Example Plumbing Co.</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 style="color: var(--blue); margin-bottom: 20px; font-size: 1.8rem;">Serving Dacula Since 2010</h3>
+                    <p>Example Plumbing Co. was founded in 2010 with a commitment to providing honest, reliable, and high-quality plumbing services to the residents and businesses of Dacula, GA and surrounding communities.</p>
+                    
+                    <p style="margin: 20px 0;">With over 13 years of experience in the plumbing industry, our team has built a reputation for excellence, integrity, and customer satisfaction. We take pride in every job we undertake, no matter how big or small.</p>
+                    
+                    <div class="placeholder-note">
+                        This is example about content. Replace with actual company history, mission statement, values, and unique selling points.
+                    </div>
+                    
+                    <p>Our mission is to deliver exceptional plumbing services with transparent pricing, timely response, and workmanship that stands the test of time. We are fully licensed, insured, and committed to staying up-to-date with the latest plumbing technologies and techniques.</p>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background-color: rgba(0, 40, 104, 0.05); border-left: 4px solid var(--red);">
+                        <h4 style="color: var(--blue); margin-bottom: 10px;">Our Guarantee</h4>
+                        <p>We stand behind our work with a 100% satisfaction guarantee. If you're not completely satisfied with our service, we'll make it right.</p>
+                    </div>
+                </div>
+                
+                <div class="about-image"></div>
+            </div>
+            
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Example Plumbing fixed our burst pipe in the middle of the night during a freezing winter. They were professional, efficient, and fairly priced. Highly recommended!"</p>
+                    <div class="testimonial-author">- Sarah Johnson, Dacula</div>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example testimonial - replace with actual customer reviews
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"We had a complete bathroom renovation done by Example Plumbing. The attention to detail and quality of work was exceptional. Our new bathroom is beautiful!"</p>
+                    <div class="testimonial-author">- Michael Rodriguez, Lawrenceville</div>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example testimonial - replace with actual customer reviews
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"I've used Example Plumbing for both my home and rental properties. Always reliable, honest, and does excellent work. My go-to plumber for all plumbing needs."</p>
+                    <div class="testimonial-author">- James Wilson, Buford</div>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example testimonial - replace with actual customer reviews
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Plumbing Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Leak Detection & Repair</h3>
+                        <p>Advanced leak detection technology to find hidden leaks and professional repair services to prevent water damage.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 0.5s;">
+                    <div class="service-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Water Heater Services</h3>
+                        <p>Installation, repair, and maintenance of traditional and tankless water heaters for optimal performance.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 1s;">
+                    <div class="service-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Drain Cleaning</h3>
+                        <p>Professional drain cleaning services for clogged or slow-moving drains using state-of-the-art equipment.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 1.5s;">
+                    <div class="service-icon">
+                        <i class="fas fa-pipe"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Pipe Repair & Replacement</h3>
+                        <p>Expert pipe repair and replacement services for both residential and commercial properties.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 2s;">
+                    <div class="service-icon">
+                        <i class="fas fa-bath"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Fixture Installation</h3>
+                        <p>Professional installation of sinks, faucets, toilets, showers, and other plumbing fixtures.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 2.5s;">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Whole House Repiping</h3>
+                        <p>Complete repiping services to replace old, corroded pipes with new, durable piping systems.</p>
+                        <div class="placeholder-note">
+                            Example service detail - describe actual services offered
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>Service Areas</h2>
+            </div>
+            
+            <div style="background-color: var(--white); padding: 30px; border-radius: 10px; margin-bottom: 60px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: var(--blue); margin-bottom: 20px; text-align: center;">We Serve Dacula and Surrounding Areas</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; text-align: center;">
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Dacula</div>
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Lawrenceville</div>
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Buford</div>
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Grayson</div>
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Snellville</div>
+                    <div style="padding: 10px 20px; background-color: rgba(0, 40, 104, 0.1); border-radius: 5px; font-weight: 600; color: var(--blue);">Auburn</div>
+                </div>
+                <div class="placeholder-note" style="margin-top: 20px;">
+                    Example service areas - update with actual locations served
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Page -->
+    <section id="booking" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Plumbing Service Online</h2>
+            </div>
+            
+            <div class="booking-container">
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">Fill out the form below to schedule your plumbing service. We'll contact you within 24 hours to confirm your appointment.</p>
+                
+                <div class="placeholder-note" style="margin-bottom: 30px; text-align: center;">
+                    ⓘ This is an example booking form. Connect to an actual booking system or form handler in production.
+                </div>
+                
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Your Full Name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="(555) 123-4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Service Address *</label>
+                        <input type="text" id="address" class="form-control" required placeholder="Street Address, City, State">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Service Needed *</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Select a Service</option>
+                            <option value="emergency">Emergency Repair</option>
+                            <option value="leak">Leak Detection/Repair</option>
+                            <option value="drain">Drain Cleaning</option>
+                            <option value="water_heater">Water Heater Service</option>
+                            <option value="toilet">Toilet Repair/Installation</option>
+                            <option value="pipe">Pipe Repair/Replacement</option>
+                            <option value="fixture">Fixture Installation</option>
+                            <option value="other">Other Plumbing Service</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <select id="time" class="form-control">
+                            <option value="">Any Time</option>
+                            <option value="morning">Morning (8am - 12pm)</option>
+                            <option value="afternoon">Afternoon (12pm - 4pm)</option>
+                            <option value="evening">Evening (4pm - 7pm)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="description">Problem Description</label>
+                        <textarea id="description" class="form-control" rows="4" placeholder="Please describe the plumbing issue you're experiencing..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Book Service Now</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Prefer to Call?</h3>
+                    <p>Call us directly at <strong>(555) 123-4567</strong> to speak with a plumbing expert and schedule your service.</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example contact information - replace with actual phone number
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Emergency Service</h3>
+                    <p>For emergency plumbing issues, call us 24/7. We'll dispatch a plumber to your location as quickly as possible.</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example emergency service information
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Page -->
+    <section id="team" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Plumbing Team</h2>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="John Smith">
+                    <h3>John Smith</h3>
+                    <p style="color: var(--red); font-weight: 600;">Owner & Master Plumber</p>
+                    <p style="padding: 0 20px 20px;">With over 20 years of plumbing experience, John founded the company with a commitment to quality work and customer satisfaction.</p>
+                    <div class="placeholder-note" style="margin: 0 20px 20px; font-size: 0.9rem;">
+                        Example team member - replace with actual staff information
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mike Johnson">
+                    <h3>Mike Johnson</h3>
+                    <p style="color: var(--red); font-weight: 600;">Lead Plumber</p>
+                    <p style="padding: 0 20px 20px;">Mike has been with Example Plumbing for 10 years and specializes in water heater installation and repair.</p>
+                    <div class="placeholder-note" style="margin: 0 20px 20px; font-size: 0.9rem;">
+                        Example team member - replace with actual staff information
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1580894894513-541e068a3e2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Carlos Rodriguez">
+                    <h3>Carlos Rodriguez</h3>
+                    <p style="color: var(--red); font-weight: 600;">Plumbing Technician</p>
+                    <p style="padding: 0 20px 20px;">Carlos is our drain cleaning specialist with 8 years of experience solving even the toughest clogs.</p>
+                    <div class="placeholder-note" style="margin: 0 20px 20px; font-size: 0.9rem;">
+                        Example team member - replace with actual staff information
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1565464027194-7957a2295fb7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="David Wilson">
+                    <h3>David Wilson</h3>
+                    <p style="color: var(--red); font-weight: 600;">Apprentice Plumber</p>
+                    <p style="padding: 0 20px 20px;">David is currently completing his plumbing apprenticeship and brings fresh energy to our team.</p>
+                    <div class="placeholder-note" style="margin: 0 20px 20px; font-size: 0.9rem;">
+                        Example team member - replace with actual staff information
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>Why Choose Our Team</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Licensed & Insured</h3>
+                        <p>All our plumbers are fully licensed and insured for your protection and peace of mind.</p>
+                        <div class="placeholder-note">
+                            Example company benefit - highlight actual credentials
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 0.5s;">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Honest & Transparent</h3>
+                        <p>We provide upfront pricing and honest assessments with no hidden fees or surprises.</p>
+                        <div class="placeholder-note">
+                            Example company benefit - highlight actual values
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card" style="animation-delay: 1s;">
+                    <div class="service-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>On-Time Service</h3>
+                        <p>We respect your time and arrive as scheduled. If we're running late, we'll call you.</p>
+                        <div class="placeholder-note">
+                            Example company benefit - highlight actual service standards
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Example Plumbing Co.</h2>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Our Office</h3>
+                    <p><strong>249 Example Street</strong><br>Dacula, GA 30019</p>
+                    <p style="margin-top: 15px;"><i>By appointment only</i></p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example address - replace with actual business address
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p><strong>(555) 123-4567</strong></p>
+                    <p style="margin-top: 15px;">Emergency: 24/7<br>Office Hours: Mon-Fri 8am-5pm</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example contact information - replace with actual phone
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p><strong>info@exampleplumbing.com</strong></p>
+                    <p style="margin-top: 15px;">For estimates and non-urgent inquiries. We respond within 24 hours.</p>
+                    <div class="placeholder-note" style="margin-top: 15px; font-size: 0.9rem;">
+                        Example email - replace with actual business email
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-container">
+                <h3 style="text-align: center; color: var(--blue); margin-bottom: 30px; font-size: 1.8rem;">Send Us a Message</h3>
+                
+                <div class="placeholder-note" style="margin-bottom: 30px; text-align: center;">
+                    ⓘ This is an example contact form. Connect to an actual email system or form handler in production.
+                </div>
+                
+                <form id="contactForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name *</label>
+                        <input type="text" id="contact-name" class="form-control" required placeholder="Your Full Name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-phone">Phone Number</label>
+                        <input type="tel" id="contact-phone" class="form-control" placeholder="Your Phone Number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-email">Email Address *</label>
+                        <input type="email" id="contact-email" class="form-control" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" class="form-control" required placeholder="Message Subject">
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" class="form-control" rows="5" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            
+            <div style="margin-bottom: 60px;">
+                <h3 style="text-align: center; color: var(--blue); margin-bottom: 30px; font-size: 1.8rem;">Service Area Map</h3>
+                <div style="background-color: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); text-align: center;">
+                    <p style="margin-bottom: 20px;">We proudly serve Dacula and surrounding communities in Gwinnett County and North Georgia.</p>
+                    <div style="height: 300px; background: linear-gradient(rgba(0, 40, 104, 0.1), rgba(200, 16, 46, 0.1)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <div style="background-color: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; max-width: 400px;">
+                            <h4 style="color: var(--blue); margin-bottom: 10px;">Example Plumbing Co.</h4>
+                            <p>249 Example Street<br>Dacula, GA 30019</p>
+                            <p style="margin-top: 10px;"><strong>Service Area:</strong> 20-mile radius</p>
+                            <div class="placeholder-note" style="margin-top: 10px; font-size: 0.8rem;">
+                                Example map area - add actual service area details
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Example Plumbing Co.</h3>
+                    <p>Professional plumbing services with over 13 years of experience serving Dacula, GA and surrounding communities.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="placeholder-note" style="margin-top: 15px; background-color: rgba(255,255,255,0.1); color: #ddd; font-size: 0.8rem;">
+                        Example social media links - add actual business profiles
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                        <li><a href="#" class="nav-link" data-page="booking">Book Online</a></li>
+                        <li><a href="#" class="nav-link" data-page="team">Our Team</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 249 Example Street, Dacula, GA</li>
+                        <li><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@exampleplumbing.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Mon-Fri: 7am-7pm | Emergency: 24/7</li>
+                    </ul>
+                    <div class="placeholder-note" style="margin-top: 15px; background-color: rgba(255,255,255,0.1); color: #ddd; font-size: 0.8rem;">
+                        All contact information is example data - replace with actual business details
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Example Plumbing Co. All rights reserved. | Licensed, Bonded & Insured</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">ⓘ This is an example website for demonstration purposes only</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('show');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Page Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                if (mainNav.classList.contains('show')) {
+                    mainNav.classList.remove('show');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetPage = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show target page with animation
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === targetPage) {
+                        // Add a slight delay to ensure animation plays
+                        setTimeout(() => {
+                            page.classList.add('active');
+                        }, 50);
+                    }
+                });
+                
+                // Scroll to top of page
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Booking Form Submission
+        const bookingForm = document.getElementById('bookingForm');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            
+            // Show confirmation message
+            alert(`Thank you ${name}! This is an example booking form. In a real website, this would connect to a booking system. Your request for ${service} would be processed.`);
+            
+            // Reset form
+            bookingForm.reset();
+            
+            // Optional: Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('contact-name').value;
+            
+            // Show confirmation message
+            alert(`Thank you ${name}! This is an example contact form. In a real website, this message would be sent to the business email.`);
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Optional: Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Add animation to service cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe service cards for animation
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Add current year to copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.copyright p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2023', new Date().getFullYear());
+            }
+        });
+    </script>
+</body>
+</html>
